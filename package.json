@@ -1,6 +1,6 @@
 {
   "name": "@landrik/ui",
-  "version": "0.1.5",
+  "version": "0.2.0",
   "description": "A collection of React UI Components Library created by landrik",
   "main": "dist/index.js",
   "module": "dist/index.esm.js",
