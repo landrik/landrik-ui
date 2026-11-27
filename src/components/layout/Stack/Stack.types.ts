@@ -1,7 +1,7 @@
 import { HTMLAttributes } from 'react';
 import type { SpacingIndex } from '../../../theme';
 import { BoxProps } from '../Box';
-import { ResponsiveValue } from '@/components/utils/responsive';
+import { ResponsiveValue } from '@/utils/responsive';
 
 export type StackDirection = 'vertical' | 'horizontal'| "column" | "row";
 export type StackAlign = 'start' | 'center' | 'end' | 'stretch' | 'baseline';

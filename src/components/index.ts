@@ -29,6 +29,7 @@ export type * from './layout/Grid';
 export type * from './layout/Stack';
 
 export type { IconName } from '../assets/svgs';
+export type { ResponsiveValue, BreakpointKey } from '../utils/responsive'
 
 
 

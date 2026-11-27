@@ -2,7 +2,7 @@ import { HTMLAttributes, ReactNode } from 'react';
 
 // Grid.types.ts
 import type { BoxProps } from "../Box/Box.types";
-import type { ResponsiveValue } from "../../utils/responsive";
+import type { ResponsiveValue } from "../../../utils/responsive";
 import type { SpacingIndex } from "../../../theme";
 
 export type GridColumnsValue = number | "auto-fit" | "auto-fill" | (string & {});

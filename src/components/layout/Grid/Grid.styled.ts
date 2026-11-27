@@ -1,7 +1,7 @@
 import styled from "styled-components";
 import { StyledBox } from "../Box/Box.styled";
 import { GridProps, GridColumnsValue } from "./Grid.types";
-import { resolveResponsive, resolveSpace } from "@/components/utils/responsive";
+import { resolveResponsive, resolveSpace } from "@/utils/responsive";
 
 const blockedGridProps = new Set([
   "columns",

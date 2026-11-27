@@ -53,6 +53,7 @@ describe('Container', () => {
       ['md', lightTheme.breakpoints.md],
       ['lg', lightTheme.breakpoints.lg],
       ['xl', lightTheme.breakpoints.xl],
+      ['2xl', lightTheme.breakpoints['2xl']],
     ] as const)('applies size="%s" max-width (%s)', (size, expectedWidth) => {
       render(
         <Container maxWidth={size} data-testid="sized-container">
@@ -117,5 +118,19 @@ describe('Container', () => {
         paddingRight: '0px',
       });
     });
+
+    it('does not apply auto horizontal margins when center is false', () => {
+      render(
+        <Container center={false} data-testid="uncentered-container">
+          Left aligned
+        </Container>
+      );
+
+      expect(screen.getByTestId('uncentered-container')).not.toHaveStyle({
+        marginLeft: 'auto',
+        marginRight: 'auto',
+      });
+    });
+
   });
 });

@@ -62,6 +62,7 @@ describe('Box', () => {
   });
 
   describe('Background & Border Radius', () => {
+    
     it('applies custom background color via bg prop', () => {
       render(
         <Box background="#f3f4f6" data-testid="bg-box">
@@ -88,5 +89,6 @@ describe('Box', () => {
         });
       }
     );
+
   });
 });

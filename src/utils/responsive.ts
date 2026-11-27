@@ -1,5 +1,5 @@
 import { css, DefaultTheme } from "styled-components";
-import type { SpacingIndex } from "../../theme/"; // adjust path to your SpacingIndex
+import type { SpacingIndex } from "../theme"; // adjust path to your SpacingIndex
 
 export type BreakpointKey = keyof DefaultTheme["breakpoints"];
 

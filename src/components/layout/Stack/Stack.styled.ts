@@ -1,7 +1,7 @@
 import styled from 'styled-components';
 import { StyledBox } from '../Box/Box.styled';
 import { StackProps, StackAlign, StackJustify } from './Stack.types';
-import { resolveResponsive, resolveSpace } from '@/components/utils/responsive';
+import { resolveResponsive, resolveSpace } from '@/utils/responsive';
 
 
 const alignMap: Record<StackAlign, string> = {

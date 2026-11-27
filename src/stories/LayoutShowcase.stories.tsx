@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { Container } from "../components/layout/Container";
 import { Grid } from "../components/layout/Grid";
 import { Stack } from "../components/layout/Stack";
-import { Box } from "../components/layout/Box";
+import { Box, BoxProps } from "../components/layout/Box";
 const meta: Meta = {
   title: "Layout/Layout Showcase",
   parameters: {
@@ -20,8 +20,8 @@ const CardOutline = ({
   padding = 4,
 }: {
   children: React.ReactNode;
-  background?: "transparent" | "subtle" | "surface";
-  padding?: number;
+  background?: BoxProps['background'];
+  padding?: BoxProps['padding'];
 }) => (
   <Box
     background={background}

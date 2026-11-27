@@ -1,6 +1,6 @@
 import type { HTMLAttributes, ReactNode } from 'react';
 import type { DefaultTheme } from 'styled-components';
-import type { ResponsiveValue } from '@/components/utils/responsive';
+import type { ResponsiveValue } from '@/utils/responsive';
 import type { SpacingIndex } from '@/theme'; // adjust path if needed
 
 export type BackgroundVariant = 'transparent' | 'subtle' | 'surface';

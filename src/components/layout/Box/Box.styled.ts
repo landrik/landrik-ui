@@ -1,6 +1,6 @@
 import styled, { css, DefaultTheme } from "styled-components";
 import { BoxProps, BackgroundVariant } from "./Box.types";
-import { resolveResponsive, resolveSpace } from "@/components/utils/responsive";
+import { resolveResponsive, resolveSpace } from "@/utils/responsive";
 
 const getBgVariant = (
   variant: BackgroundVariant,
