@@ -209,6 +209,7 @@ export const transitions = {
 // ─── Breakpoints ──────────────────────────────────────────────────────────────
 
 export const breakpoints = {
+  xs:    "480px",
   sm:    "640px",
   md:    "768px",
   lg:    "1024px",
@@ -331,6 +332,7 @@ export interface Transitions {
 }
 
 export interface Breakpoints {
+  xs:    string;
   sm:    string;
   md:    string;
   lg:    string;

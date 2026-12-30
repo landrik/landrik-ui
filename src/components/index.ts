@@ -1,35 +1,36 @@
-
-export type * from './atoms/Steps';
-export type * from './atoms/DatePicker';
-export type * from './atoms/Calendar';
-export type * from './atoms/Rating';
-export type * from './atoms/Tooltip';
-export type * from './atoms/Slider';
-export type * from './atoms/Collapse';
-export type * from './atoms/Button';
-export type * from './atoms/TextInput';
-export type * from './atoms/Select';
-export type * from './atoms/RadioButton';
-export type * from './atoms/CheckBox';
-export type * from './atoms/Link';
-export type * from './atoms/Icons';
-export type * from './atoms/Text';
-export type * from './atoms/TextArea';
-export type * from './atoms/Tabs';
-export type * from './atoms/Header';
-export type * from './atoms/Pagination';
-export type * from './atoms/Drawer';
-export type * from './atoms/Avatar'
-export type * from './atoms/Indicator';
-export type * from './molecules/FormField';
-export type * from './molecules/FormGroup';
-export type * from './layout/Box';
-export type * from './layout/Container';
-export type * from './layout/Grid';
-export type * from './layout/Stack';
+// src/components/index.ts
+export * from './atoms/Steps';
+export * from './atoms/DatePicker';
+export * from './atoms/Calendar';
+export * from './atoms/Rating';
+export * from './atoms/Tooltip';
+export * from './atoms/Slider';
+export * from './atoms/Collapse';
+export * from './atoms/Button';
+export * from './atoms/TextInput';
+export * from './atoms/Select';
+export * from './atoms/RadioButton';
+export * from './atoms/CheckBox';
+export * from './atoms/Link';
+export * from './atoms/Icons';
+export * from './atoms/Text';
+export * from './atoms/TextArea';
+export * from './atoms/Tabs';
+export * from './atoms/Heading';
+export * from './atoms/Pagination';
+export * from './atoms/Drawer';
+export * from './atoms/Avatar';
+export * from './atoms/Indicator';
+export * from './molecules/FormField';
+export * from './molecules/FormGroup';
+export * from './layout/Box';
+export * from './layout/Container';
+export * from './layout/Grid';
+export * from './layout/Stack';
 
 export type { IconName } from '../assets/svgs';
-export type { ResponsiveValue, BreakpointKey } from '../utils/responsive'
+export type { ResponsiveValue, BreakpointKey } from '../utils/responsive';
+
 
 
 

@@ -47,8 +47,9 @@ describe('Container', () => {
     });
   });
 
-  describe('Container Sizes (sm, md, lg, xl, full)', () => {
+  describe('Container Sizes (xs, sm, md, lg, xl, 2xl, full)', () => {
     it.each([
+      ['xs', lightTheme.breakpoints.xs],
       ['sm', lightTheme.breakpoints.sm],
       ['md', lightTheme.breakpoints.md],
       ['lg', lightTheme.breakpoints.lg],

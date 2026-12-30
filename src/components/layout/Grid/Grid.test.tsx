@@ -39,4 +39,40 @@ describe('Grid', () => {
     expect(sidebar).toHaveStyle({ gridArea: 'Sidebar' });
     expect(sidebar.style.gridTemplateColumns).toBe('');
   });
+
+  it('applies mobile-first xs breakpoint media query before sm/md', () => {
+    render(
+      <Grid
+        columns={{ base: 1, xs: 2, md: 6 }}
+        data-testid="mobile-grid"
+      >
+        <Grid colSpan={{ base: 1, xs: 2 }} data-testid="mobile-cell">
+          Card
+        </Grid>
+      </Grid>
+    );
+
+    const grid = screen.getByTestId('mobile-grid');
+    const cell = screen.getByTestId('mobile-cell');
+
+    // Base mobile default (< 480px)
+    expect(grid).toHaveStyle({
+      gridTemplateColumns: 'repeat(1, minmax(0, 1fr))',
+    });
+
+    // Inspect generated styled-components CSS for xs and md media queries
+    const allCss = Array.from(document.querySelectorAll('style'))
+      .map((tag) => tag.textContent)
+      .join('\n');
+
+    expect(allCss).toContain(`@media (min-width: ${lightTheme.breakpoints.xs})`);
+    expect(allCss).toContain('repeat(2, minmax(0, 1fr))');
+    expect(allCss).toContain('span 2/span 2');
+
+    // Ensure xs appears before md in the stylesheet so mobile-first cascade works
+    const xsIndex = allCss.indexOf(`(min-width: ${lightTheme.breakpoints.xs})`);
+    const mdIndex = allCss.indexOf(`(min-width: ${lightTheme.breakpoints.md})`);
+    expect(xsIndex).toBeGreaterThan(-1);
+    expect(mdIndex).toBeGreaterThan(xsIndex);
+  });
 });

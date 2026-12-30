@@ -118,6 +118,7 @@ const preview: Preview = {
         icon: "grow",
         items: [
           { value: "full", title: "Full (100%)" },
+          { value: "xs", title: "xs (480px - Mobile)" },
           { value: "sm", title: "sm (640px)" },
           { value: "md", title: "md (768px)" },
           { value: "lg", title: "lg (1024px)" },

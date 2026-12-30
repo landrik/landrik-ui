@@ -35,7 +35,7 @@ export const resolveResponsive = <T,>(
     styles.push(css`${toCss(map.base)}`);
   }
 
-  const orderedKeys: BreakpointKey[] = ["sm", "md", "lg", "xl", "2xl"];
+  const orderedKeys: BreakpointKey[] = ["xs", "sm", "md", "lg", "xl", "2xl"];
   for (const key of orderedKeys) {
     const bpVal = map[key];
     if (bpVal !== undefined && theme.breakpoints?.[key]) {

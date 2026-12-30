@@ -24,8 +24,9 @@
     "baseUrl": ".",
     "paths": {
       "@/*": ["src/*"],
-      "*": ["*", "./types/*"]
-    }
+      "*": ["*", "./types/*"],
+      "@landrik/ui": ["src/index.ts"]
+    },
   },
   "ts-node": {
     "esm": true

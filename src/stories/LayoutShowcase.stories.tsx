@@ -45,7 +45,7 @@ export const DashboardPage: Story = {
             {/* 1. Top Navigation Bar using Grid Areas */}
             <CardOutline background="surface" padding={4}>
               <Grid
-                columns={{ base: 1, sm: "1fr auto" }}
+                columns={{ base: 1, xs:1, sm: "1fr auto" }}
                 areas={{ base: ["Brand", "Actions"], sm: ["Brand Actions"] }}
                 gap={4}
                 style={{ alignItems: "center" }}
@@ -73,7 +73,7 @@ export const DashboardPage: Story = {
             </CardOutline>
 
             {/* 2. KPI Metrics Row aligned to the 6-Column Theme Grid */}
-            <Grid gap={4} columns={{base: 1, md: 6}}>
+            <Grid gap={4} columns={{base: 1, xs:2, md: 6}}>
               {[
                 { label: "Active Components", value: "24", delta: "+3 this sprint" },
                 { label: "Token Coverage", value: "98%", delta: "Light & Dark" },
@@ -96,9 +96,9 @@ export const DashboardPage: Story = {
             </Grid>
 
             {/* 3. Main Content + Sidebar using 6-Column Grid (4 cols + 2 cols) */}
-            <Grid columns={{ base:1, lg:6}} gap={4}>
+            <Grid columns={{ base:1, xs:1, md:6}} gap={4}>
               {/* Left 4 Columns: Primary Feed */}
-              <Grid colSpan={{ base:1, lg:4 }}>
+              <Grid colSpan={{ base:1, xs:1, md:4 }}>
                 <CardOutline background="surface" padding={6}>
                   <Stack gap={4}>
                     <div>
@@ -146,7 +146,7 @@ export const DashboardPage: Story = {
               </Grid>
 
               {/* Right 2 Columns: Sidebar */}
-              <Grid colSpan={{ base:1, lg:2 }}>
+              <Grid colSpan={{ base:1, xs:1, md:2 }}>
                 <CardOutline background="surface" padding={4}>
                   <Stack gap={3}>
                     <strong>Quick Links</strong>

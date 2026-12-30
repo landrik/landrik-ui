@@ -1,97 +1,41 @@
-import React from "react";
-import { Text } from "./Text";
-import { Meta, StoryObj } from "@storybook/react";
+// Text.stories.tsx
+import React from 'react';
+import type { Meta, StoryObj } from '@storybook/react';
+import { Text } from './Text';
+import { Stack } from '../../layout/Stack';
 
-const meta = {
+const meta: Meta<typeof Text> = {
   title: 'Components/Text',
   component: Text,
-  parameters: {layout: 'centered'},
+  parameters: {
+    layout: 'centered',
+  },
   tags: ['autodocs'],
   argTypes: {
-  as: {
-    control: 'select',
-    options: ['p', 'span', 'div', 'label'],
+    as: { control: 'select', options: ['p', 'span', 'div', 'label'] },
+    size: { control: 'select', options: ['xs', 'sm', 'base', 'lg', 'xl'] },
+    weight: { control: 'select', options: ['normal', 'medium', 'semibold', 'bold'] },
+    variant: {
+      control: 'select',
+      options: ['default', 'primary', 'secondary', 'muted', 'subtle', 'error', 'success', 'warning'],
+    },
+    align: { control: 'radio', options: ['left', 'center', 'right', 'justify'] },
+    italic: { control: 'boolean' },
+    truncate: { control: 'boolean' },
+    lineClamp: { control: 'number' },
   },
-  size: {
-    control: 'select',
-    options: ['xs', 'sm', 'md', 'lg', 'xl'],
-  },
-  weight: {
-    control: 'select',
-    options: ['normal', 'medium', 'semibold', 'bold'],
-  },
-  variant: {
-    control: 'select',
-    options: ['default', 'subtle', 'muted', 'error', 'success', 'warning'],
-  },
-  align: {
-    control: 'select',
-    options: ['left', 'center', 'right', 'justify'],
-  },
-},
-
-} satisfies Meta<typeof Text>;
+};
 
 export default meta;
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<typeof Text>;
 
-const sampleText = 'The quick brown fox jumps over the lazy dog. This is a sample paragraph to demonstrate text styling.';
+const sampleText =
+  'Design systems provide a shared language of tokens, primitives, and patterns for building consistent user interfaces.';
 
-export const Default: Story = {
+export const Playground: Story = {
   args: {
     children: sampleText,
   },
-};
-
-export const AllSizes: Story = {
-  args:{ ...Default.args},
-  render: () => (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-      <Text size="xs">Extra Small Text (xs) - {sampleText}</Text>
-      <Text size="sm">Small Text (sm) - {sampleText}</Text>
-      <Text size="base">Medium Text (md) - {sampleText}</Text>
-      <Text size="lg">Large Text (lg) - {sampleText}</Text>
-      <Text size="xl">Extra Large Text (xl) - {sampleText}</Text>
-    </div>
-  ),
-};
-
-export const AllWeights: Story = {
-  args:{ ...Default.args},
-  render: () => (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-      <Text weight="normal">Normal Weight - {sampleText}</Text>
-      <Text weight="medium">Medium Weight - {sampleText}</Text>
-      <Text weight="semibold">Semibold Weight - {sampleText}</Text>
-      <Text weight="bold">Bold Weight - {sampleText}</Text>
-    </div>
-  ),
-};
-
-export const AllVariants: Story = {
-  args:{ ...Default.args},
-  render: () => (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-      <Text variant="default">Default - {sampleText}</Text>
-      <Text variant="subtle">Subtle - {sampleText}</Text>
-      <Text variant="muted">Muted - {sampleText}</Text>
-      <Text variant="error">Error - {sampleText}</Text>
-      <Text variant="success">Success - {sampleText}</Text>
-      <Text variant="warning">Warning - {sampleText}</Text>
-    </div>
-  ),
-};
-
-export const Alignment: Story = {
-  args:{ ...Default.args},
-  render: () => (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-      <Text align="left">{sampleText}</Text>
-      <Text align="center">{sampleText}</Text>
-      <Text align="right">{sampleText}</Text>
-      <Text align="justify">{sampleText}</Text>
-    </div>
-  ),
 };
 
 export const Italic: Story = {
@@ -101,25 +45,25 @@ export const Italic: Story = {
   },
 };
 
-export const Truncate: Story = {
-  args:{ ...Default.args},
+export const Variants: Story = {
   render: () => (
-    <div style={{ maxWidth: '300px', border: '1px solid #e5e7eb', padding: '1rem' }}>
-      <Text truncate>
-        This is a very long text that will be truncated with an ellipsis when it exceeds the container width
-      </Text>
-    </div>
+    <Stack gap={2}>
+      <Text variant="default">Default body text</Text>
+      <Text variant="primary">Primary accent text</Text>
+      <Text variant="secondary">Secondary neutral text</Text>
+      <Text variant="muted">Muted helper text</Text>
+      <Text variant="error">Error validation message</Text>
+      <Text variant="success">Success confirmation message</Text>
+      <Text variant="warning">Warning notice message</Text>
+    </Stack>
   ),
 };
 
-export const AsLabel: Story = {
-  args:{ ...Default.args},
+export const TruncationAndClamp: Story = {
   render: () => (
-    <div>
-      <Text as="label" weight="medium" size="sm">
-      Email Address
-      </Text>
-      <input type="email" style={{ marginTop: '0.5rem', padding: '0.5rem', width: '100%' }} />
-    </div>
+    <Stack gap={4} style={{ maxWidth: '320px' }}>
+      <Text truncate>{sampleText}</Text>
+      <Text lineClamp={2}>{sampleText} {sampleText}</Text>
+    </Stack>
   ),
 };

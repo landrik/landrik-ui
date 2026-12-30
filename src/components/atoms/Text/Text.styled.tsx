@@ -1,54 +1,60 @@
-import styled, { css } from 'styled-components';
-import { TextSize, TextWeight, TextAlign, TextVariant } from './Text.types';
+import styled, { css, DefaultTheme } from "styled-components";
+import type { TextProps, TextVariant } from "./Text.types";
+import { resolveResponsive } from "@/utils/responsive";
 
-const sizeStyles: Record<TextSize, ReturnType<typeof css>> = {
-  xs: css`font-size: ${({ theme }) => theme.typography.size.xs};`,
-  sm: css`font-size: ${({ theme }) => theme.typography.size.sm};`,
-  base: css`font-size: ${({ theme }) => theme.typography.size.base};`,
-  lg: css`font-size: ${({ theme }) => theme.typography.size.lg};`,
-  xl: css`font-size: ${({ theme }) => theme.typography.size.xl};`,
+const getTextColor = (variant: TextVariant, theme: DefaultTheme): string => {
+  switch (variant) {
+    case "primary":
+      return theme.color.accent.text;
+    case "secondary":
+      return theme.color.neutral.text;
+    case "muted":
+    case "subtle":
+      return theme.color.text.muted;
+    case "error":
+      return theme.color.danger.text;
+    case "success":
+      return theme.color.success.text;
+    case "warning":
+      return theme.color.warning.text;
+    case "default":
+    default:
+      return theme.color.text.default;
+  }
 };
 
-const weightStyles: Record<TextWeight, ReturnType<typeof css>> = {
-  normal: css`font-weight: ${({ theme }) => theme.typography.weight.normal};`,
-  medium: css`font-weight: ${({ theme }) => theme.typography.weight.medium};`,
-  semibold: css`font-weight: ${({ theme }) => theme.typography.weight.semibold};`,
-  bold: css`font-weight: ${({ theme }) => theme.typography.weight.bold};`,
-};
+const blockedTextProps = new Set([
+  "size",
+  "weight",
+  "align",
+  "variant",
+  "truncate",
+  "lineClamp",
+  "italic",
+]);
 
-interface StyledTextProps {
-  $size: TextSize;
-  $weight: TextWeight;
-  $align: TextAlign;
-  $variant: TextVariant;
-  $truncate: boolean;
-  $lineClamp?: number;
-}
-
-export const StyledText = styled.p<StyledTextProps>`
+export const StyledText = styled.p.withConfig({
+  shouldForwardProp: (prop) => !blockedTextProps.has(prop),
+})<TextProps>`
   margin: 0;
-  font-family: ${({ theme }) => theme.typography.family.sans};
-  line-height: ${({ theme }) => theme.typography.lineHeight.normal};
-  text-align: ${(p) => p.$align};
-
-  color: ${(p) =>
-    p.$variant === 'primary'
-      ? p.theme.color.accent.text
-      : p.$variant === 'secondary'
-        ? p.theme.color.accent.border
-        : p.$variant === 'muted'
-          ? p.theme.color.text.muted
-          : p.$variant === 'error'
-            ? p.theme.color.danger.text
-            : p.$variant === 'success'
-              ? p.theme.color.success.text
-              : p.theme.color.text.default};
-
-  ${(p) => sizeStyles[p.$size]}
-  ${(p) => weightStyles[p.$weight]}
+  font-family: ${(p) => p.theme.typography.family.sans};
+  font-weight: ${(p) => p.theme.typography.weight[p.weight ?? "normal"]};
+  line-height: ${(p) => p.theme.typography.lineHeight.normal};
+  color: ${(p) => getTextColor(p.variant ?? "default", p.theme)};
+  font-style: ${(p) => (p.italic ? "italic" : "normal")};
 
   ${(p) =>
-    p.$truncate &&
+    resolveResponsive(
+      p.size ?? "base",
+      p.theme,
+      (s) => `font-size: ${p.theme.typography.size[s]};`
+    )}
+
+  ${(p) =>
+    resolveResponsive(p.align, p.theme, (al) => `text-align: ${al};`)}
+
+  ${(p) =>
+    p.truncate &&
     css`
       overflow: hidden;
       text-overflow: ellipsis;
@@ -56,10 +62,10 @@ export const StyledText = styled.p<StyledTextProps>`
     `}
 
   ${(p) =>
-    p.$lineClamp &&
+    p.lineClamp &&
     css`
       display: -webkit-box;
-      -webkit-line-clamp: ${p.$lineClamp};
+      -webkit-line-clamp: ${p.lineClamp};
       -webkit-box-orient: vertical;
       overflow: hidden;
     `}
